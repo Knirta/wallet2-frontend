@@ -1,9 +1,9 @@
 import emptyStateImage from '@/assets/images/empty-state.png';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import { selectUserName } from '@/features/auth/state/selectors.js';
 
 const EmptyState = () => {
-  const userName = useSelector(selectUserName);
+  const userName = useAppSelector(selectUserName);
   return (
     <div className="flex items-center gap-4">
       <img

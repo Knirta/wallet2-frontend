@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Formik, Form } from 'formik';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from '@/app/hooks';
 import * as Yup from 'yup';
 import toast from 'react-hot-toast';
 import { BiSolidUserRectangle } from 'react-icons/bi';
@@ -16,7 +16,7 @@ const RegisterForm = () => {
   const emailFieldId = useId();
   const passwordFieldId = useId();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const initialValues = { name: '', email: '', password: '' };

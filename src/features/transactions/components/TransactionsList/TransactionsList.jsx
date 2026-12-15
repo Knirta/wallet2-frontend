@@ -1,5 +1,5 @@
 import { useRef, useCallback } from 'react';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import {
   selectTransactions,
   selectIsTransactionsLoading,
@@ -10,9 +10,9 @@ import { FaPlus, FaMinus } from 'react-icons/fa6';
 import clsx from 'clsx';
 
 const TransactionsList = ({ page, onPageChange }) => {
-  const transactions = useSelector(selectTransactions);
-  const isTransactionsLoading = useSelector(selectIsTransactionsLoading);
-  const totalPages = useSelector(selectTotalPages);
+  const transactions = useAppSelector(selectTransactions);
+  const isTransactionsLoading = useAppSelector(selectIsTransactionsLoading);
+  const totalPages = useAppSelector(selectTotalPages);
 
   const observerRef = useRef(null);
 

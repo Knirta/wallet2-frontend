@@ -2,16 +2,16 @@ import { Link } from 'react-router-dom';
 import { LogoutIcon } from '@/components/icons';
 import Logo from '@/components/ui/Logo';
 import { logout } from '@/features/auth/state/operations.js';
-import { useDispatch, useSelector } from 'react-redux';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import {
   selectUserName,
   selectUserAvatarURL,
 } from '@/features/auth/state/selectors.js';
 
 const Header = () => {
-  const dispatch = useDispatch();
-  const userName = useSelector(selectUserName);
-  const userAvatarURL = useSelector(selectUserAvatarURL);
+  const dispatch = useAppDispatch();
+  const userName = useAppSelector(selectUserName);
+  const userAvatarURL = useAppSelector(selectUserAvatarURL);
   return (
     <header className="relative z-30 flex shrink-0 items-center justify-between bg-white px-5 py-5 lg:px-21">
       <Link to="/dashboard" className="flex items-center justify-center gap-5">

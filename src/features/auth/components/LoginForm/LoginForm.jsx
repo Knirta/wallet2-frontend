@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Formik, Form } from 'formik';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from '@/app/hooks';
 import { useNavigate } from 'react-router-dom';
 import * as Yup from 'yup';
 import toast from 'react-hot-toast';
@@ -15,7 +15,7 @@ const LoginForm = () => {
   const passwordFieldId = useId();
   const initialValues = { email: '', password: '' };
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const loginSchema = Yup.object().shape({

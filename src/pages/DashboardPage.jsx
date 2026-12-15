@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
-import { useSelector, useDispatch } from 'react-redux';
+import { useAppSelector, useAppDispatch } from '@/app/hooks';
 import {
   selectTransactions,
   selectIsTransactionsLoading,
@@ -15,11 +15,11 @@ import { getTransactions } from '@/features/transactions/state/operations.js';
 
 const DashboardPage = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const page = useSelector(selectCurrentPage);
-  const isTransactionsLoading = useSelector(selectIsTransactionsLoading);
-  const transactions = useSelector(selectTransactions);
+  const page = useAppSelector(selectCurrentPage);
+  const isTransactionsLoading = useAppSelector(selectIsTransactionsLoading);
+  const transactions = useAppSelector(selectTransactions);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handlePageChange = (targetPage, isAppending = false) => {
     dispatch(getTransactions({ page: targetPage, limit: 9, isAppending }));

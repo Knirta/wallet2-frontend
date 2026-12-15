@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { api } from '@/api/api.js';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import { selectCategories } from '@/features/categories/state/selectors.js';
 import DiagramContent from '@/features/statistics/components/DiagramContent';
 import MonthsListBox from '@/features/statistics/components/MonthsListBox';
@@ -14,7 +14,7 @@ const StatsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const allCategories = useSelector(selectCategories);
+  const allCategories = useAppSelector(selectCategories);
 
   const globalColorsMap = useMemo(() => {
     if (!allCategories || allCategories.length === 0) {
