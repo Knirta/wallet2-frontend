@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from 'react-redux';
+import { useAppSelector, useAppDispatch } from '@/app/hooks';
 import clsx from 'clsx';
 import * as Yup from 'yup';
 import {
@@ -22,8 +22,8 @@ import {
 } from '@/features/transactions/state/operations.js';
 
 const AddTransactionDialog = ({ isOpen, handleClose }) => {
-  const dispatch = useDispatch();
-  const categories = useSelector(selectCategories);
+  const dispatch = useAppDispatch();
+  const categories = useAppSelector(selectCategories);
 
   const initialValues = {
     type: 'income',

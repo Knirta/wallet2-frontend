@@ -1,5 +1,5 @@
 import ExchangeRate from '@/features/currency/components/ExchangeRate';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import { selectTotalBalance } from '@/features/auth/state/selectors';
 import { selectTransactions } from '@/features/transactions/state/selectors';
 import { useIsNotMobile } from '@/hooks/useIsNotMobile.js';
@@ -8,8 +8,8 @@ import { HomeIcon, StatisticsIcon, ExchangeIcon } from '@/components/icons';
 import AsideLink from '@/components/ui/AsideLink';
 
 const Aside = () => {
-  const totalBalance = useSelector(selectTotalBalance);
-  const transactions = useSelector(selectTransactions);
+  const totalBalance = useAppSelector(selectTotalBalance);
+  const transactions = useAppSelector(selectTransactions);
 
   const isMobile = !useIsNotMobile();
   const location = useLocation();

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Loader from '@/components/ui/Loader';
 import { Toaster } from 'react-hot-toast';
 import { RouterProvider } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
+import { useAppDispatch, useAppSelector } from './hooks';
 import { router } from './router.jsx';
 import {
   selectIsAuthLoading,
@@ -12,10 +12,10 @@ import {
 import { current } from '@/features/auth/state/operations.js';
 
 const App = () => {
-  const dispatch = useDispatch();
-  const isAuthLoading = useSelector(selectIsAuthLoading);
-  const token = useSelector(selectToken);
-  const user = useSelector(selectUser);
+  const dispatch = useAppDispatch();
+  const isAuthLoading = useAppSelector(selectIsAuthLoading);
+  const token = useAppSelector(selectToken);
+  const user = useAppSelector(selectUser);
 
   useEffect(() => {
     if (token && !user) {

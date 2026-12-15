@@ -1,15 +1,26 @@
 import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import { REHYDRATE } from 'redux-persist';
 import { register, login, logout, current, refresh } from './operations.js';
 import { addTransaction } from '@/features/transactions/state/operations.js';
 
-// user: {
-//   name: '',
-//   email: '',
-//   totalBalance: 0,
-//   currency: 'UAH',
-//   avatarURL: '',
-// }
-const initialState = {
+interface IAuthState {
+  user: {
+    name: string;
+    email: string;
+    totalBalance: number;
+    currency: string;
+    avatarURL: string;
+  } | null;
+  token: string | null;
+  isAuthLoading: boolean;
+}
+
+interface IAuthRehydratePayload {
+  token?: string | null;
+}
+
+const initialState: IAuthState = {
   user: null,
   token: null,
   isAuthLoading: true,
@@ -18,9 +29,16 @@ const initialState = {
 const slice = createSlice({
   name: 'auth',
   initialState,
+  reducers: {},
   extraReducers: builder => {
     builder
-      .addCase('persist/REHYDRATE', (state, action) => {
+      .addCase<
+        typeof REHYDRATE,
+        PayloadAction<
+          IAuthRehydratePayload | null | undefined,
+          typeof REHYDRATE
+        >
+      >(REHYDRATE, (state, action) => {
         if (!action.payload?.token) {
           state.isAuthLoading = false;
         }
@@ -69,7 +87,9 @@ const slice = createSlice({
       .addCase(current.rejected, state => {
         state.isAuthLoading = false;
       })
-      .addCase(refresh.pending, state => (state.isAuthLoading = true))
+      .addCase(refresh.pending, state => {
+        state.isAuthLoading = true;
+      })
       .addCase(refresh.fulfilled, (state, action) => {
         state.user = action.payload.user;
         state.token = action.payload.token;
@@ -81,7 +101,9 @@ const slice = createSlice({
         state.token = null;
       })
       .addCase(addTransaction.fulfilled, (state, action) => {
-        state.user.totalBalance = action.payload.totalBalance;
+        if (state.user) {
+          state.user.totalBalance = action.payload.totalBalance;
+        }
       });
   },
 });

@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import {
   selectCurrentPage,
   selectTotalPages,
@@ -7,8 +7,8 @@ import PaginationButton from '@/components/ui/PaginationButton';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa6';
 
 const Pagination = ({ onPageChange }) => {
-  const page = useSelector(selectCurrentPage);
-  const totalPages = useSelector(selectTotalPages);
+  const page = useAppSelector(selectCurrentPage);
+  const totalPages = useAppSelector(selectTotalPages);
 
   if (totalPages <= 1) return null;
 

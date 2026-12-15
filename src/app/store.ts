@@ -1,4 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { combineReducers } from 'redux';
+import type { PersistConfig } from 'redux-persist';
 import {
   persistStore,
   persistReducer,
@@ -15,18 +17,20 @@ import authReducer from '@/features/auth/state/authSlice.js';
 import transactionsReducer from '@/features/transactions/state/transactionsSlice.js';
 import categoriesReducer from '@/features/categories/state/categoriesSlice.js';
 
-const authPersistConfig = {
+const authPersistConfig: PersistConfig<ReturnType<typeof authReducer>> = {
   key: 'auth',
   storage,
   whitelist: ['token'],
 };
 
+const rootReducer = combineReducers({
+  auth: persistReducer(authPersistConfig, authReducer),
+  transactions: transactionsReducer,
+  categories: categoriesReducer,
+});
+
 export const store = configureStore({
-  reducer: {
-    auth: persistReducer(authPersistConfig, authReducer),
-    transactions: transactionsReducer,
-    categories: categoriesReducer,
-  },
+  reducer: rootReducer,
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: {
@@ -36,3 +40,6 @@ export const store = configureStore({
 });
 
 export const persistor = persistStore(store);
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

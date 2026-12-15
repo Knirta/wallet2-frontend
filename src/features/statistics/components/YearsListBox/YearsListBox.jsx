@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/app/hooks';
 import {
   Listbox,
   ListboxButton,
@@ -10,7 +10,7 @@ import { selectUserCreatedAt } from '@/features/auth/state/selectors.js';
 import { createYearsArray } from '@/heplers';
 
 const YearsListBox = ({ selectedYear, handleChange }) => {
-  const userCreatedAt = useSelector(selectUserCreatedAt);
+  const userCreatedAt = useAppSelector(selectUserCreatedAt);
   const startYear = new Date(userCreatedAt).getFullYear() - 5;
   const endYear = new Date().getFullYear();
 
